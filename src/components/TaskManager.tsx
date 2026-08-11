@@ -1,5 +1,6 @@
 "use client"
 
+import { TaskForm } from "./TaskForm"
 import { useState } from "react"
 import { Task } from "@/types/task"
 import { TaskList } from "./TaskList"
@@ -25,5 +26,30 @@ export function TaskManager () {
   }
 ]
     )
-    return <TaskList tasks={tasks} />
+
+  function addTask(title: string) {
+  const newTask: Task = {
+    id: Date.now(),
+    title: title,
+    completed: false,
+    createdAt: new Date()
+  };
+
+  setTasks([...tasks, newTask]);
 }
+
+function deleteTask(id: number) {
+  setTasks(tasks.filter((task) => task.id !== id));
+}
+
+    return (
+      <div>
+        <TaskForm onAdd={addTask}/>
+        <TaskList tasks={tasks} onDelete={deleteTask} />
+      </div>
+    )
+}
+
+
+
+
