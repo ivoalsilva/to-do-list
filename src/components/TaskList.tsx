@@ -7,10 +7,17 @@ type TaskListProps = {
   onToggle: (id: number) => void;
 };
 
-export function TaskList ({tasks, onDelete , onToggle }: TaskListProps) {
+export function TaskList({ tasks, onDelete, onToggle }: TaskListProps) {
   return (
     <ul>
-        {tasks.map((task) => <TaskItem key={task.id} task={task} onDelete={onDelete} onToggle={onToggle} />)}
+      {tasks.map((task) => (
+        <TaskItem
+          key={task.id}
+          task={task}
+          onDelete={onDelete}
+          onToggle={onToggle}
+        />
+      ))}
     </ul>
   );
 }
