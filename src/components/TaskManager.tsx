@@ -6,26 +6,7 @@ import { Task } from "@/types/task";
 import { TaskList } from "./TaskList";
 
 export function TaskManager() {
-  const [tasks, setTasks] = useState<Task[]>([
-    {
-      id: 1,
-      title: "Comprar pão",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: 2,
-      title: "Estudar typescript",
-      completed: true,
-      createdAt: new Date(),
-    },
-    {
-      id: 3,
-      title: "Estudar faculdade",
-      completed: false,
-      createdAt: new Date(),
-    },
-  ]);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   function addTask(title: string) {
     const newTask: Task = {
@@ -51,7 +32,7 @@ export function TaskManager() {
   }
 
   return (
-    <div>
+    <div className="bg-blue-50  border border-blue-100 p-6 rounded-xl shadow-sm">
       <TaskForm onAdd={addTask} />
       <TaskList tasks={tasks} onDelete={deleteTask} onToggle={toggleTask} />
     </div>

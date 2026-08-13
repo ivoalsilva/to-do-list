@@ -1,4 +1,5 @@
 import { Task } from "@/types/task";
+import { Trash2 } from "lucide-react";
 
 type TaskItemProps = {
   task: Task;
@@ -17,7 +18,13 @@ export function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
       <span className={task.completed ? "line-through text-gray-400" : ""}>
         {task.title}
       </span>
-      <button onClick={() => onDelete(task.id)}>Apagar</button>
+      <button
+        onClick={() => onDelete(task.id)}
+        aria-label="Excluir tarefa"
+        className="text-gray-400 transition-colors hover:text-red-500"
+      >
+        <Trash2 className="h-4 w-4" />
+      </button>
     </li>
   );
 }
