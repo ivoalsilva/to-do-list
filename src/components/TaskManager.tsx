@@ -5,8 +5,12 @@ import { useState } from "react";
 import { Task } from "@/types/task";
 import { TaskList } from "./TaskList";
 
-export function TaskManager() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+type TaskManagerProps = {
+  initialTasks: Task[];
+};
+
+ export function TaskManager({initialTasks}: TaskManagerProps) {
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
   function addTask(title: string) {
     const newTask: Task = {
