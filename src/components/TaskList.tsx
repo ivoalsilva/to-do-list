@@ -3,11 +3,9 @@ import { TaskItem } from "./TaskItem";
 
 type TaskListProps = {
   tasks: Task[];
-  onDelete: (id: number) => void;
-  onToggle: (id: number) => void;
 };
 
-export function TaskList({ tasks, onDelete, onToggle }: TaskListProps) {
+export function TaskList({ tasks }: TaskListProps) {
   if (tasks.length === 0) {
     return (
       <p className="py-8 text-center text-gray-400">
@@ -22,8 +20,6 @@ export function TaskList({ tasks, onDelete, onToggle }: TaskListProps) {
         <TaskItem
           key={task.id}
           task={task}
-          onDelete={onDelete}
-          onToggle={onToggle}
         />
       ))}
     </ul>

@@ -1,19 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { addTaskAction } from "@/lib/actions";
 
-type TaskFormProps = {
-  onAdd: (title: string) => void;
-};
-
-export function TaskForm({ onAdd }: TaskFormProps) {
+export function TaskForm() {
   const [title, setTitle] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (title.trim() === "") return;
 
-    onAdd(title);
+    await addTaskAction(title);
     setTitle("");
   }
 

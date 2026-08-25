@@ -1,25 +1,26 @@
+"use client"
+
 import { Task } from "@/types/task";
 import { Trash2 } from "lucide-react";
+import { toggleTaskAction , deleteTaskAction } from "@/lib/actions";
 
 type TaskItemProps = {
   task: Task;
-  onDelete: (id: number) => void;
-  onToggle: (id: number) => void;
 };
 
-export function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
+export function TaskItem({ task }: TaskItemProps) {
   return (
     <li className="flex items-center justify-between py-2">
       <input
         type="checkbox"
         checked={task.completed}
-        onChange={() => onToggle(task.id)}
+        onChange={() => toggleTaskAction(task.id)}
       ></input>
       <span className={task.completed ? "line-through text-gray-400" : ""}>
         {task.title}
       </span>
       <button
-        onClick={() => onDelete(task.id)}
+        onClick={() => deleteTaskAction(task.id)}
         aria-label="Excluir tarefa"
         className="text-gray-400 transition-colors hover:text-red-500"
       >
