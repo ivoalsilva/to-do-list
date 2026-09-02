@@ -4,6 +4,8 @@ Gerenciador de tarefas full stack, com CRUD completo e persistência em PostgreS
 
 🔗 **[Ver demo](https://to-do-list-murex-xi-19.vercel.app/)**
 
+![Tela do aplicativo](docs/screenshot.png)
+
 ## Tecnologias
 
 **Front-end**
