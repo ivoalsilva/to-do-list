@@ -1,17 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { addTaskAction } from "@/lib/actions";
 
 export function TaskForm() {
   const [title, setTitle] = useState("");
+  const [isPending, startTransition] = useTransition();
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (title.trim() === "") return;
 
-    await addTaskAction(title);
-    setTitle("");
+    startTransition(async () => {
+      await addTaskAction(title);
+      setTitle("");
+    });
   }
 
   return (
@@ -23,8 +26,8 @@ export function TaskForm() {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
-      <button type="submit" className="bg-blue-600 text-white rounded px-4">
-        Adicionar
+      <button type="submit" disabled={isPending} className="bg-blue-600 text-white rounded px-4 disabled:cursor-not-allowed disabled:opacity-50">
+        {isPending ? "Adicionando..." : "Adicionar"}
       </button>
     </form>
   );
